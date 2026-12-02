@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-02-03T12:19:16.292430+00:00",
+  "input_path": "/home/peiran/ElectricityPredictionProjectLinux/UHI_Analysis/outputs/s20240701000000_20240831233000_w20240101000000_20240228233000_r1km_tp0p5_pb0p6_alt50_tpa0p45_pba0p55_alta30_freq30min_missdrop/summer_20240701_20240831/analysis_panel_summer.parquet",
+  "output_dir": "/home/peiran/ElectricityPredictionProjectLinux/UHI_Analysis/outputs/s20240701000000_20240831233000_w20240101000000_20240228233000_r1km_tp0p5_pb0p6_alt50_tpa0p45_pba0p55_alta30_freq30min_missdrop/summer_20240701_20240831/causal_uhi_power_mesh_summer_timeTS_withT_buy_selfpv_combined",
+  "aggregate_by": "mesh",
+  "controls": [
+    "t_urban",
+    "mobility",
+    "precip_mm",
+    "wind_speed_mps",
+    "humidity",
+    "contract_num"
+  ],
+  "region_tags": [],
+  "output_suffix": null,
+  "power_col": "power_allused",
+  "power_uhi_cols": [
+    "power_buy",
+    "power_selfpvuse"
+  ],
+  "args": {
+    "input": "/home/peiran/ElectricityPredictionProjectLinux/UHI_Analysis/outputs/s20240701000000_20240831233000_w20240101000000_20240228233000_r1km_tp0p5_pb0p6_alt50_tpa0p45_pba0p55_alta30_freq30min_missdrop/summer_20240701_20240831/analysis_panel_summer.parquet",
+    "output_dir": "/home/peiran/ElectricityPredictionProjectLinux/UHI_Analysis/outputs/s20240701000000_20240831233000_w20240101000000_20240228233000_r1km_tp0p5_pb0p6_alt50_tpa0p45_pba0p55_alta30_freq30min_missdrop/summer_20240701_20240831/causal_uhi_power_mesh_summer_timeTS_withT_buy_selfpv_combined",
+    "output_suffix": null,
+    "max_lag": 6,
+    "lag_bin_size": 1,
+    "lag_bin_agg": "mean",
+    "use_almon": false,
+    "almon_degree": 2,
+    "alpha": 0.05,
+    "zero_power_policy": "drop",
+    "outlier_policy": "auto",
+    "outlier_quantiles": [
+      0.005,
+      0.995
+    ],
+    "time_fe": "timestamp",
+    "controls": "t_urban,mobility,precip_mm,wind_speed_mps,humidity,contract_num",
+    "drop_t_urban": false,
+    "region_filter": null,
+    "region_map_csv": null,
+    "drop_missing_col_threshold": 0.95,
+    "uhi_positive_only": false,
+    "max_meshes": null,
+    "aggregate_by": "mesh",
+    "power_col": "power_allused",
+    "power_uhi_cols": "power_buy,power_selfpvuse",
+    "also_station": false,
+    "station_output_dir": null,
+    "temp_bins": "20,25,30,35,40",
+    "min_obs": 200,
+    "skip_splits": false,
+    "time_window_granger": false,
+    "compare_eda": false,
+    "eda_dir": null,
+    "skip_plots": false
+  }
+}

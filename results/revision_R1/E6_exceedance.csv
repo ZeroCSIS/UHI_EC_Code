@@ -1,0 +1,12 @@
+,0
+cell_days,24304.0
+share_days_ge35_actual,0.20622119815668202
+share_days_ge35_reference,0.0
+share_halfhours_ge35_actual,0.026013379141979372
+share_halfhours_ge35_reference,0.0
+share_halfhours_ge30_actual,0.2899625576036866
+share_halfhours_ge30_reference,0.14112903225806453
+mean_uhi_all,1.2198891639709473
+mean_uhi_dark,0.9787246584892273
+mean_uhi_sunlit,1.557519555091858
+mean_uhi_when_ge35,4.305843353271484

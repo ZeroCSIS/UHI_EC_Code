@@ -1,0 +1,15 @@
+dropped columns with high missing rate: ['humidity']
+dropped 256525 rows with power_allused == 0
+winsorized uhi to [-3.6034, 6.6125]
+winsorized power_allused to [0.0100, 74.9500]
+winsorized mobility to [0.0000, 6135.0000]
+winsorized power_buy to [0.0000, 46.4000]
+winsorized power_sell to [0.0000, 82.6000]
+winsorized power_selfpvuse to [0.0000, 67.9100]
+zero_policy: drop meta={}
+outlier_policy: winsorize meta={'max_tail_rate': 0.010000068575817424}
+aggregate_by: mesh
+power_col: power_allused
+power_uhi_cols: ['power_buy', 'power_selfpvuse']
+rows_before: 1166592 rows_after: 910067
+n_mesh_before: 392 n_mesh_after: 335

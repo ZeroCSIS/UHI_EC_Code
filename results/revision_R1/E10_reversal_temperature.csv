@@ -1,0 +1,49 @@
+spec,outcome,t_star,at_boundary,lo,hi,share_boot_interior,share_boot_positive
+"main: daily maximum temperature, quadratic spline",D,22.75,False,21.25,23.881249999999994,1.0,
+"main: daily maximum temperature, quadratic spline",B,28.5,False,26.75,31.5,1.0,
+"main: daily maximum temperature, quadratic spline",N,38.0,True,34.11875,38.0,0.268,
+"main: daily maximum temperature, quadratic spline",G,5.0,True,5.0,6.881249999999994,0.044,
+"main: daily maximum temperature, quadratic spline",S,5.0,True,5.0,6.881249999999994,0.036,
+"main: daily maximum temperature, quadratic spline",N minus D,15.25,,11.5,16.5,,1.0
+"main: daily maximum temperature, quadratic spline",B minus D,5.75,,3.75,9.25,,1.0
+"main: daily maximum temperature, quadratic spline",N minus B,9.5,,4.25,11.131249999999994,,1.0
+robust: daily mean temperature,D,19.25,False,18.25,20.5,1.0,
+robust: daily mean temperature,B,22.5,False,20.25,26.25,1.0,
+robust: daily mean temperature,N,31.25,False,28.86875,33.0,0.768,
+robust: daily mean temperature,G,2.0,True,2.0,12.5,0.19,
+robust: daily mean temperature,S,2.0,True,2.0,15.631249999999994,0.264,
+robust: daily mean temperature,N minus D,12.0,,9.25,14.381249999999994,,1.0
+robust: daily mean temperature,B minus D,3.25,,0.5,7.25,,0.98
+robust: daily mean temperature,N minus B,8.75,,3.75,11.25,,1.0
+robust: piecewise linear,D,20.0,False,20.0,25.0,1.0,
+robust: piecewise linear,B,30.0,False,25.0,30.0,1.0,
+robust: piecewise linear,N,38.0,True,35.0,38.0,0.23,
+robust: piecewise linear,G,5.0,True,5.0,5.0,0.002,
+robust: piecewise linear,S,5.0,True,5.0,5.0,0.006,
+robust: piecewise linear,N minus D,18.0,,10.0,18.0,,1.0
+robust: piecewise linear,B minus D,10.0,,0.0,10.0,,0.936
+robust: piecewise linear,N minus B,8.0,,5.0,13.0,,0.998
+robust: without July,D,22.75,False,21.5,24.0,0.994,
+robust: without July,B,28.25,False,26.75,33.75,0.984,
+robust: without July,N,38.0,True,34.7375,38.0,0.388,
+robust: without July,G,5.0,True,5.0,5.131249999999994,0.026,
+robust: without July,S,5.0,True,5.0,5.0,0.02,
+robust: without July,N minus D,15.25,,11.75,16.5,,0.994
+robust: without July,B minus D,5.5,,3.5,11.131249999999994,,0.994
+robust: without July,N minus B,9.75,,2.3687500000000004,11.0,,0.984
+robust: without August,D,22.75,False,21.25,24.0,0.99,
+robust: without August,B,28.25,False,26.75,31.25,0.984,
+robust: without August,N,38.0,True,32.0,38.0,0.146,
+robust: without August,G,5.0,True,5.0,5.131249999999994,0.026,
+robust: without August,S,5.0,True,5.0,5.0,0.024,
+robust: without August,N minus D,15.25,,8.7375,16.75,,0.99
+robust: without August,B minus D,5.5,,3.5,8.75,,0.99
+robust: without August,N minus B,9.75,,2.25,11.131249999999994,,0.984
+at fixed local sunshine,D,24.75,False,23.25,26.0,1.0,
+at fixed local sunshine,B,24.0,False,22.75,26.131249999999994,1.0,
+at fixed local sunshine,N,25.5,False,24.0,26.75,1.0,
+at fixed local sunshine,G,5.0,True,5.0,5.0,0.004,
+at fixed local sunshine,S,5.0,True,5.0,26.75,0.418,
+at fixed local sunshine,N minus D,0.75,,0.25,1.5,,0.976
+at fixed local sunshine,B minus D,-0.75,,-1.75,0.75,,0.148
+at fixed local sunshine,N minus B,1.5,,-0.25,2.75,,0.94

@@ -1,0 +1,37 @@
+state,quantity,est,lo,hi
+cell daily maximum temperature,D: (>=35) minus (30-35),14.353632835186279,-0.14787616564918515,28.855141836021744
+cell daily maximum temperature,B: (>=35) minus (30-35),14.883189923511676,7.399805960744294,22.366573886279056
+cell daily maximum temperature,S: (>=35) minus (30-35),-0.5295570883254417,-11.824043681875743,10.76492950522486
+cell daily maximum temperature,G: (>=35) minus (30-35),-27.494063758190343,-53.84033690029864,-1.1477906160820481
+cell daily maximum temperature,N: (>=35) minus (30-35),41.84769659337622,9.70516959191071,73.99022359484172
+cell daily maximum temperature,D: (>=35) minus (<30),27.145476643817087,7.645836134398518,46.64511715323566
+cell daily maximum temperature,B: (>=35) minus (<30),33.917783878661226,19.83845508053499,47.99711267678746
+cell daily maximum temperature,S: (>=35) minus (<30),-6.7723072348441,-25.548276283523244,12.003661813835045
+cell daily maximum temperature,G: (>=35) minus (<30),-44.22457914890688,-84.201041684973,-4.248116612840754
+cell daily maximum temperature,N: (>=35) minus (<30),71.37005579272366,23.66529451231836,119.07481707312897
+cell daily maximum temperature,D: (>=33) minus (<31),36.87745225113207,7.379442036656524,66.37546246560761
+cell daily maximum temperature,B: (>=33) minus (<31),28.034280739020616,13.962511035531424,42.10605044250981
+cell daily maximum temperature,S: (>=33) minus (<31),8.843171512111425,-11.741238189722342,29.427581213945192
+cell daily maximum temperature,G: (>=33) minus (<31),-24.186323440566586,-56.519300637183406,8.146653756050238
+cell daily maximum temperature,N: (>=33) minus (<31),61.06377569169802,8.903202151087449,113.22434923230858
+cell daily maximum temperature,"grid share dB/dD, <30",-1.641482223469084,-10.341417172126306,7.058452725188137
+cell daily maximum temperature,"grid share dB/dD, 30-35",0.7216552106475681,0.33693296948039575,1.1063774518147405
+cell daily maximum temperature,"grid share dB/dD, >=35",0.8662462036638278,0.6500519413961463,1.0824404659315092
+metropolitan mean of daily maximum temperature,D: (>=35) minus (30-35),9.858635721529826,-4.526655601041938,24.24392704410159
+metropolitan mean of daily maximum temperature,B: (>=35) minus (30-35),13.30373135566698,6.502973312996082,20.104489398337876
+metropolitan mean of daily maximum temperature,S: (>=35) minus (30-35),-3.4450956341371497,-15.472514183531873,8.582322915257572
+metropolitan mean of daily maximum temperature,G: (>=35) minus (30-35),-25.47391827072778,-39.78070776054815,-11.16712878090741
+metropolitan mean of daily maximum temperature,N: (>=35) minus (30-35),35.3325539922576,11.929947323526722,58.735160660988484
+metropolitan mean of daily maximum temperature,D: (>=35) minus (<30),38.040856748685215,0.7269160061284623,75.35479749124197
+metropolitan mean of daily maximum temperature,B: (>=35) minus (<30),36.060711389384416,18.658384752400472,53.46303802636836
+metropolitan mean of daily maximum temperature,S: (>=35) minus (<30),1.980145359300817,-26.25581684696393,30.216107565565565
+metropolitan mean of daily maximum temperature,G: (>=35) minus (<30),-58.42850421651003,-99.2102325993317,-17.646775833688352
+metropolitan mean of daily maximum temperature,N: (>=35) minus (<30),96.46936096519528,39.936317701181686,153.00240422920888
+metropolitan mean of daily maximum temperature,D: (>=33) minus (<31),25.17405639887338,-3.74691282061589,54.09502561836265
+metropolitan mean of daily maximum temperature,B: (>=33) minus (<31),23.136161978131277,11.125573719492584,35.14675023676997
+metropolitan mean of daily maximum temperature,S: (>=33) minus (<31),2.037894420742134,-20.125130761208663,24.20091960269293
+metropolitan mean of daily maximum temperature,G: (>=33) minus (<31),-27.445620942167878,-59.02584157422348,4.134599689887722
+metropolitan mean of daily maximum temperature,N: (>=33) minus (<31),52.619677341041346,7.919642504129314,97.31971217795338
+metropolitan mean of daily maximum temperature,"grid share dB/dD, <30",1.1486185785636982,-3.4003413005694663,5.697578457696863
+metropolitan mean of daily maximum temperature,"grid share dB/dD, 30-35",0.696888088170248,0.4614967558801054,0.9322794204603907
+metropolitan mean of daily maximum temperature,"grid share dB/dD, >=35",0.9034800407112177,0.5541908519488175,1.252769229473618

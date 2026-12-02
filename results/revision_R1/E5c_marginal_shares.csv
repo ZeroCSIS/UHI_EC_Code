@@ -1,0 +1,11 @@
+spec,quantity,est,lo,hi
+total response (sunshine co-varies),"grid-purchased share, 30-35",0.23857363524909128,0.028556791987087066,0.4967420768102309
+total response (sunshine co-varies),"grid-purchased share, >=35",0.6651758573464495,0.4465155354151703,0.8958881343655072
+total response (sunshine co-varies),"PV self-consumed share, 30-35",0.7614263647509087,0.5032579231897686,0.9714432080129133
+total response (sunshine co-varies),"PV self-consumed share, >=35",0.3348241426535483,0.10411186563449128,0.5534844645848284
+total response (sunshine co-varies),change in grid-purchased share at 35,0.4266022220973582,0.01935001430484637,0.7600303791898395
+at fixed local sunshine,"grid-purchased share, 30-35",0.6710356684632436,0.6111612933947442,0.8437146066319332
+at fixed local sunshine,"grid-purchased share, >=35",0.7239824419854648,0.5678879516328613,0.9993733974177821
+at fixed local sunshine,"PV self-consumed share, 30-35",0.3289643315367558,0.15628539336806524,0.3888387066052535
+at fixed local sunshine,"PV self-consumed share, >=35",0.2760175580145328,0.0006266025822171418,0.4321120483671367
+at fixed local sunshine,change in grid-purchased share at 35,0.05294677352222121,-0.21292015867620012,0.34396464338542593

@@ -1,0 +1,2 @@
+season,period_start,period_end,time_resolution,n_time_steps,n_mesh,n_obs_raw,n_obs_after_cleaning_main_spec
+summer,2024-07-01 00:00:00,2024-08-31 23:30:00,30 min,2976,392,1166592,910067

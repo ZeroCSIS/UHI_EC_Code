@@ -1,0 +1,10 @@
+variable,definition,unit,time_granularity,usage_in_models
+uhi,城市热岛强度（网格绝对温度减去郊区参考基线温度）,degC,30min,双向模型核心变量（解释项/被解释项）
+t_urban,网格绝对温度（由气象站插值）,degC,30min,withT规格中的绝对温度控制变量
+power_allused,总用电量（power_buy + power_selfpvuse）,kWh/30min,30min,UHI->EC主被解释变量
+power_buy,电网购电量（由智能电表字段電力量_供給聚合）,kWh/30min,30min,电网暴露与经济通道指标
+power_selfpvuse,光伏自消费电量（由智能电表字段自家消費量聚合）,kWh/30min,30min,EC->UHI物理通道指标
+mobility,mydaiz大规模手机GPS网格统计得到的推计滞留人数（匿名化+扩展系数；data_type=l最終位置口径）,person_est/30min,30min,人类活动强度控制变量
+precip_mm,降水量,mm,30min,气象控制变量
+wind_speed_mps,风速,m/s,30min,气象控制变量
+contract_num,合同户数（由契約口数取网格-时段最大值）,count,mesh-level static/slow-varying,需求规模控制变量

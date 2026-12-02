@@ -1,0 +1,2 @@
+period,selected_station_count,distance_threshold_km,night_mobility_threshold_ex_volume,median_altitude_m,altitude_tolerance_m,available_station_count_per_timestamp_min,available_station_count_per_timestamp_max,station_list
+2024-07-01 to 2024-08-31,8,59.41732006720291,611.0,38.0,50.0,4.0,5.0,Choshi; Kamogawa; Katori; Kumagaya; Kyonan; Otaki; Tonosho; Yokoshibahikari
