@@ -1,6 +1,8 @@
 """Result panels and concept diagrams for Figures 2-4 of the revised manuscript, in the colours of the Figure 1 drawing.
 Result panels read results/*.csv only; concept diagrams are schematics (no data). Sizes are the sizes at which the panels are
-placed on the 12-inch-wide slide, so font sizes are final. Usage: python3 s27_main_figures_v13b.py [output folder]"""
+placed on the 12-inch-wide slide, so font sizes are final: each panel is saved at exactly the size of its box on the slide
+(BOX), so that it is neither enlarged nor stretched there. At the print width of a full-page figure (174 mm) the slide is reduced
+to about 0.58, so the type sizes below print at about 7.3 pt (FS) and at least 6.7 pt (FS - 1). Usage: python3 s27_main_figures_v13b.py [output folder]"""
 import sys, os, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, FancyArrowPatch
@@ -22,9 +24,12 @@ if LIGHT: PINK_T, BLUE_T, BEIGE_T, NIGHT_T = _mix(PINK_T, 0.5), _mix(BLUE_T, 0.4
 GRID_T = "#e6e6e6" if LIGHT else "#ffffff"        # gridlines over tinted backgrounds
 COL = {"D": USE, "B": BLUE, "N": RED, "G": GREEN, "S": GREEN}; MK = {"D": "o", "B": "s", "N": "D", "G": "^", "S": "^"}
 NAME = {"D": "Total electricity use", "B": "Grid purchases", "N": "Net grid load", "G": "PV generation"}
-FS = 10.5
+FS = 12.5
+from decimal import Decimal, ROUND_HALF_UP
+def rnd(v, nd=1):                                   # numbers printed in the panels are rounded half up, as in the text (21.25 -> 21.3)
+    return str(Decimal(repr(float(v))).quantize(Decimal(1).scaleb(-nd), ROUND_HALF_UP))
 plt.rcParams.update({"font.family": "Liberation Sans", "font.size": FS, "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
-                     "text.color": INK, "axes.linewidth": 0.8, "xtick.major.width": 0.8, "ytick.major.width": 0.8, "legend.fontsize": FS - 0.8})
+                     "text.color": INK, "axes.linewidth": 0.8, "xtick.major.width": 0.8, "ytick.major.width": 0.8, "legend.fontsize": FS - 1})
 def base(w, h, grid=True):
     fig, ax = plt.subplots(figsize=(w, h), facecolor=SURF); ax.set_facecolor(SURF)
     for s in ["top", "right"]: ax.spines[s].set_visible(False)
@@ -36,8 +41,26 @@ def dots(ax, x, y, lo, hi, key, ms=6.6, line=True, lw=1.5):
     ax.vlines(x, lo, hi, color=c, lw=lw, zorder=5)
     ax.plot(x[sig], y[sig], m, ms=ms, mfc=c, mec=SURF, mew=1.1, zorder=6, ls="none"); ax.plot(x[~sig], y[~sig], m, ms=ms, mfc=SURF, mec=c, mew=1.6, zorder=6, ls="none")
 def handle(key, label=None): return Line2D([], [], color=COL[key], marker=MK[key], ms=6.2 * (0.86 if MK[key] == "D" else 1), mec=SURF, mew=0.9, lw=1.3, label=label or NAME[key])
+# size of each panel's box on the slide (inches), from build_figures_pptx.js
+BOX = {"fig2b_concept_heating_and_cooling_branches.png": (3.87, 222 / 72), "fig2c_uhi_effect_percent.png": (5.55, 3.75), "fig2d_uhi_effect_kwh.png": (5.55, 3.75),
+       "fig3b_concept_postponed_reversal.png": (3.87, 196 / 72), "fig3cd_reversal_temperature.png": (11.4, 5.35), "fig4b_concept_heat_island_shift.png": (3.87, 208 / 72),
+       "fig4c_summer_response_by_regime.png": (5.9, 3.3), "fig4d_source_of_extra_use.png": (5.1, 3.3), "fig4e_exposure_above_35.png": (5.1, 3.3), "fig4f_hourly_uhi_response.png": (5.9, 3.3)}
+DPI, PADIN = 400, 0.04
 def save(fig, name, tight=True):
-    fig.savefig(PAN / name, dpi=400, facecolor=SURF, **({"bbox_inches": "tight", "pad_inches": 0.04} if tight else {})); plt.close(fig); print("saved", name)
+    """save at exactly the size of the panel's box: with a tight bounding box the figure is resized until the trimmed image fills
+    the box (labels keep their size in points, the axes take what is left); the last pixels are padded or trimmed"""
+    from PIL import Image
+    bw, bh = BOX[name]
+    if tight:
+        for _ in range(25):
+            fig.canvas.draw(); bb = fig.get_tightbbox(fig.canvas.get_renderer()); w, h = bb.width + 2 * PADIN, bb.height + 2 * PADIN
+            if abs(w - bw) < 0.002 and abs(h - bh) < 0.002: break
+            fw, fh = fig.get_size_inches(); fig.set_size_inches(fw + (bw - w), fh + (bh - h))
+    fig.savefig(PAN / name, dpi=DPI, facecolor=SURF, **({"bbox_inches": "tight", "pad_inches": PADIN} if tight else {})); plt.close(fig)
+    im = Image.open(PAN / name).convert("RGBA"); W, H = round(bw * DPI), round(bh * DPI)
+    if im.size != (W, H):
+        out = Image.new("RGBA", (W, H), (255, 255, 255, 255)); out.paste(im.crop((0, 0, min(W, im.width), min(H, im.height))), ((W - min(W, im.width)) // 2, (H - min(H, im.height)) // 2)); im = out
+    im.save(PAN / name, dpi=(DPI, DPI)); print("saved", name, im.size)
 
 # =====================================================================================================================
 # Figure 2 results: effect of UHI intensity by daily maximum temperature (January-September)
@@ -53,7 +76,7 @@ ax.axhline(0, color=INK, lw=0.9, zorder=3); dots(ax, X, pct, plo, phi, "D", ms=7
 ax.set_xticks(X); ax.set_xticklabels(LAB); ax.set_xlim(-0.6, 7.6); ax.set_ylim(-10.5, 8.6); ax.set_yticks(range(-10, 9, 2))
 ax.set_xlabel("Daily maximum temperature of the cell (°C)"); ax.set_ylabel("Change in daily electricity use\nper +1 °C of UHI intensity (%)")
 ax.text(-0.42, -9.9, "Heat island saves electricity", fontsize=FS, fontweight="bold", va="bottom"); ax.text(7.45, 8.15, "Heat island adds\nelectricity use", fontsize=FS, fontweight="bold", ha="right", va="top", linespacing=1.15)
-ax.annotate(f"sign change at {cr.crossing:.1f} °C\n({cr.cross_lo:.1f}–{cr.cross_hi:.1f})", (xc(cr.crossing), -6.2), (xc(cr.crossing) + 0.5, -7.6), fontsize=FS - 1.5, color=INK, va="center", linespacing=1.2, arrowprops=dict(arrowstyle="-", color=INK, lw=0.6))
+ax.annotate(f"sign change\nat {rnd(cr.crossing)} °C\n({rnd(cr.cross_lo)}–{rnd(cr.cross_hi)})", (xc(cr.crossing), -5.6), (xc(cr.crossing) + 0.45, -7.4), fontsize=FS - 1, color=INK, va="center", linespacing=1.2, arrowprops=dict(arrowstyle="-", color=INK, lw=0.6))
 save(fig, "fig2c_uhi_effect_percent.png")
 fig, ax = base(5.55, 3.75)
 ax.axvspan(-0.6, xc(cr.crossing), color=BLUE_T, lw=0, zorder=0); ax.axvspan(xc(cr.crossing), 7.6, color=PINK_T, lw=0, zorder=0); ax.axhline(0, color=INK, lw=0.9, zorder=3)
@@ -83,11 +106,11 @@ for c, spec in enumerate([MAIN, FIX]):
         r, y = rs[o], ROW[o]
         if bool(r.at_boundary):
             top.annotate("", (39.3, y), (r.lo, y), arrowprops=dict(arrowstyle="-|>", color=COL[o], lw=2.0, shrinkA=0, shrinkB=0, mutation_scale=12), zorder=4); top.plot([r.lo], [y], "|", ms=9, mew=2.0, color=COL[o], zorder=5)
-            top.text(r.lo - 0.6, y, f"no reversal below {r.lo:.0f} °C", ha="right", va="center", fontsize=FS - 0.5)
+            top.text(r.lo - 0.6, y, f"no reversal below {rnd(r.lo, 0)} °C", ha="right", va="center", fontsize=FS - 0.5)
         else:
             top.plot([r.lo, r.hi], [y, y], color=COL[o], lw=2.0, solid_capstyle="round", zorder=4); top.plot([r.t_star], [y], MK[o], ms=7.5 * (0.86 if MK[o] == "D" else 1), mfc=COL[o], mec=SURF, mew=1.2, zorder=5)
             side = (r.hi + 0.6, "left") if o != "B" else (r.lo - 0.6, "right")
-            top.text(side[0], y, f"{r.t_star:.1f} °C ({r.lo:.1f}–{r.hi:.1f})", ha=side[1], va="center", fontsize=FS - 0.5)
+            top.text(side[0], y, f"{rnd(r.t_star)} °C ({rnd(r.lo)}–{rnd(r.hi)})", ha=side[1], va="center", fontsize=FS - 0.5)
     top.set_ylim(-0.65, 2.65); top.set_yticks([2, 1, 0]); top.tick_params(axis="y", length=0); top.tick_params(axis="x", labelbottom=False, length=0); top.spines["left"].set_visible(False); top.spines["bottom"].set_color("#9a9a9a")
     if c == 0:
         top.set_yticklabels([SHORT[o] for o in "DBN"], fontsize=FS)
@@ -100,14 +123,15 @@ for c, spec in enumerate([MAIN, FIX]):
     if c == 0:
         ax.set_ylabel("Change per +1 °C in daily maximum\ntemperature (kWh per cell-day)")
         ax.text((w0 + w1) / 2, -129, "Use rises with heat,\nnet grid load does not", fontsize=FS, fontweight="bold", ha="center", va="bottom", linespacing=1.2)
-        top.set_title("Heat as it arrives, with the sunshine that accompanies it", loc="left", fontsize=FS + 1, fontweight="bold", pad=8)
+        top.set_title("Heat as it arrives, with the sunshine that accompanies it", loc="left", fontsize=FS, fontweight="bold", pad=8,
+                      x=(0.014 - 0.118) / ((0.992 - 0.118) / 2.05))      # starts at the left edge of the panel, over the row labels, leaving room for the letter d
         ax.text(4.6, 47, "above zero: more heat adds load\nbelow zero: more heat removes load", fontsize=FS - 1, color=INK, va="top", linespacing=1.3)
     else:
         ax.tick_params(axis="y", labelleft=False)
         ax.text(w0 - 0.8, -129, "All three reverse within\n1.5 °C of each other", fontsize=FS, fontweight="bold", ha="right", va="bottom", linespacing=1.2)
         ax.legend(handles=[Line2D([], [], marker="o", ls="none", ms=6.2, mfc=SOFT, mec=SURF, mew=1.0, label="interval excludes zero"), Line2D([], [], marker="o", ls="none", ms=6.2, mfc=SURF, mec=SOFT, mew=1.5, label="interval includes zero")],
                   loc="upper left", frameon=False, handletextpad=0.3, borderaxespad=0.3)
-        top.set_title("The same heat at fixed local sunshine", loc="left", fontsize=FS + 1, fontweight="bold", pad=8)
+        top.set_title("The same heat at fixed local sunshine", loc="left", fontsize=FS, fontweight="bold", pad=8)
 save(fig, "fig3cd_reversal_temperature.png", tight=False)
 
 # =====================================================================================================================
@@ -130,7 +154,7 @@ for i, k in enumerate(["30-35", ">=35"]):
     pv = t.loc[f"PV self-consumed share, {k}"]; gr = t.loc[f"grid-purchased share, {k}"]
     ax.bar(i, 100 * pv.est, width=BW, color=PV_F, edgecolor=GREEN, lw=1.4, zorder=3); ax.bar(i, 100 * gr.est - 1.2, width=BW, bottom=100 * pv.est + 1.2, color=GR_F, edgecolor=BLUE, lw=1.4, zorder=3)
     ax.vlines(i, 100 * pv.lo, 100 * pv.hi, color=USE, lw=1.3, zorder=5); ax.plot([i], [100 * pv.est], "o", ms=5.2, mfc=SURF, mec=USE, mew=1.2, zorder=6)
-    ax.text(i + BW / 2 + 0.06, 100 * pv.est / 2, f"{100*pv.est:.0f}%", va="center", fontsize=FS, fontweight="bold"); ax.text(i + BW / 2 + 0.06, 100 * pv.est + 100 * gr.est / 2, f"{100*gr.est:.0f}%", va="center", fontsize=FS)
+    ax.text(i + BW / 2 + 0.06, 100 * pv.est / 2, f"{rnd(100*pv.est, 0)}%", va="center", fontsize=FS, fontweight="bold"); ax.text(i + BW / 2 + 0.06, 100 * pv.est + 100 * gr.est / 2, f"{rnd(100*gr.est, 0)}%", va="center", fontsize=FS)
 ax.set_xticks([0, 1]); ax.set_xticklabels(["30–35", "≥35"]); ax.set_xlim(-0.55, 1.75); ax.set_ylim(0, 104); ax.set_xlabel("Daily maximum temperature (°C)"); ax.set_ylabel("Source of the extra electricity\nused per +1 °C (%)")
 ax.legend(handles=[Patch(facecolor=GR_F, edgecolor=BLUE, lw=1.2, label="Bought from the grid"), Patch(facecolor=PV_F, edgecolor=GREEN, lw=1.2, label="Supplied by rooftop PV")],
           frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, columnspacing=1.2, handlelength=1.1, borderaxespad=0.2)
@@ -142,7 +166,7 @@ fig, ax = base(5.0, 3.3); v = 100 * t.share_cell_days.values; xs = np.arange(len
 ax.bar(xs, v, width=BW, color=[_mix(RED, 0.35)] + [_mix(RED, 0.72)] * (len(v) - 1), edgecolor=[RED] + [_mix(RED, 0.25)] * (len(v) - 1), lw=1.4, zorder=3)
 for i, a in enumerate(v):
     if a < 0.3: ax.plot([i - BW / 2, i + BW / 2], [0.12, 0.12], color=_mix(RED, 0.25), lw=1.6, solid_capstyle="butt", zorder=4)      # a visible stub where the share is about zero
-    ax.text(i, a + 0.6, f"{a:.1f}%", ha="center", fontsize=FS, fontweight="bold" if i == 0 else "normal")
+    ax.text(i, a + 0.6, f"{rnd(a)}%", ha="center", fontsize=FS, fontweight="bold" if i == 0 else "normal")
 ax.set_xticks(xs); ax.set_xticklabels(["observed", "−25%", "−50%", "−75%", "−100%"]); ax.set_ylim(0, 24.5); ax.set_xlabel("UHI intensity removed"); ax.set_ylabel("Summer cell-days reaching 35 °C (%)")
 save(fig, "fig4e_exposure_above_35.png")
 
@@ -192,7 +216,9 @@ for tx in (23, tn): ax.axvline(tx, color=INK, lw=0.9, ls=(0, (4, 3)), zorder=1)
 ax.plot([23], [0], "o", ms=6.5, mfc=USE, mec=SURF, mew=1.0, zorder=8); ax.plot([tn], [0], "D", ms=6, mfc=RED, mec=SURF, mew=1.0, zorder=8)
 ytop = 50; arr(ax, (23.3, ytop), (tn - 0.3, ytop), INK, lw=1.2, ms=9, style="<|-|>"); ax.text((23 + tn) / 2, ytop + 4, "postponed by\nrooftop PV", fontsize=FS - 0.5, fontweight="bold", ha="center", va="bottom", linespacing=1.1)
 ax.text(28.9, 29.5, "Electricity use", fontsize=FS - 1, color=USE, fontweight="bold", ha="center", va="bottom"); ax.text(9, n[np.argmin(np.abs(T - 12))] - 5, "Net grid load", fontsize=FS - 0.5, color="#b0221c", fontweight="bold", ha="left", va="top")
-ax.text(15.6, -32.5, "met by rooftop PV", fontsize=FS - 1.5, color="#245f37", fontweight="bold", ha="center", va="center")
+mid = lambda t: np.interp(t, T, (u + n) / 2)                                      # the label follows the band between the two curves
+ax.text(15.5, mid(15.5), "met by rooftop PV", fontsize=FS - 1, color="#245f37", fontweight="bold", ha="center", va="center", rotation_mode="anchor",
+        rotation=np.degrees(np.arctan2(mid(21) - mid(10), 21 - 10)), transform_rotates_text=True)
 ax.set_xlim(8, 40); ax.set_ylim(-72, 88); ax.set_yticks([0]); ax.set_xticks([23, tn]); ax.set_xticklabels(["≈23 °C", "≈35 °C"]); ax.set_xlabel("Daily maximum temperature"); ax.set_ylabel("Response to +1 °C")
 save(fig, "fig3b_concept_postponed_reversal.png")
 
